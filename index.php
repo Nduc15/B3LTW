@@ -1,15 +1,10 @@
 ﻿<?php
-// ==============================================================
-// TRANG QUẢN LÝ NGƯỜI VẬN CHUYỂN (FASTSHIP SHIPPER MANAGER)
-// Kiến trúc: PHP Core & MySQL PDO Thuần 100% (Không dùng Framework)
-// ==============================================================
+
 
 require_once __DIR__ . '/connect.php';
 $pdo = getDB();
 
-// --------------------------------------------------------------
-// 1. XỬ LÝ THÊM MỚI HOẶC SỬA (KHI SUBMIT FORM POST)
-// --------------------------------------------------------------
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action         = $_POST['action'] ?? '';
     $id             = intval($_POST['id'] ?? 0);
@@ -22,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $operating_area = trim($_POST['operating_area'] ?? '');
     $status         = trim($_POST['status'] ?? 'available');
 
-    // Kiểm tra thông tin bắt buộc
+    
     if (empty($fullname) || empty($phone) || empty($license_plate) || empty($operating_area) || empty($identity_card)) {
         $_SESSION['msg'] = 'Vui lòng điền đầy đủ các trường thông tin bắt buộc (*)!';
         $_SESSION['msg_type'] = 'danger';
