@@ -299,7 +299,7 @@ $areas = $pdo->query("SELECT DISTINCT operating_area FROM shippers WHERE deleted
                         <span class="panel-count"><?= count($shippers) ?> người</span>
                     </div>
 
-                    <!-- Form tìm kiếm & Lọc bằng GET thuần -->
+                    <?php /* Tạm ẩn form tìm kiếm & lọc tài xế
                     <form action="index.php" method="GET" class="toolbar">
                         <div class="search">
                             <span class="search-icon"><?= icon('search') ?></span>
@@ -326,6 +326,7 @@ $areas = $pdo->query("SELECT DISTINCT operating_area FROM shippers WHERE deleted
                             <a href="index.php" class="btn btn-secondary btn-sm">Xóa lọc</a>
                         <?php endif; ?>
                     </form>
+                    */ ?>
                 </div>
 
                 <div class="table-wrap">
@@ -419,7 +420,7 @@ $areas = $pdo->query("SELECT DISTINCT operating_area FROM shippers WHERE deleted
     </div>
 </div>
 
-<!-- MODAL POPUP THÊM / SỬA SHIPPER (NGUYÊN BẢN GỐC) -->
+<!-- MODAL POPUP THÊM / SỬA SHIPPER  -->
 <dialog class="modal" id="shipperDialog" aria-labelledby="shipperDialogTitle">
     <form class="modal-card" id="shipperForm" action="index.php" method="POST">
         <input type="hidden" name="action" id="formAction" value="create">
